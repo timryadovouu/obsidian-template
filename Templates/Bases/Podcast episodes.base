@@ -1,0 +1,65 @@
+filters:
+  and:
+    - note.categories.contains(link("Podcast episodes"))
+    - '!file.name.contains("Template")'
+    - or:
+        - file.inFolder("References")
+        - file.hasProperty("show")
+        - file.hasProperty("guests")
+        - file.hasProperty("topics")
+        - file.hasProperty("episode")
+        - file.hasProperty("url")
+        - file.hasProperty("rating")
+        - file.hasProperty("published")
+        - file.hasProperty("last")
+        - '!file.inFolder("References")'
+properties:
+  file.name:
+    displayName: Podcast
+  note.show:
+    displayName: Show
+  note.guests:
+    displayName: Guests
+  note.episode:
+    displayName: Episode
+  note.rating:
+    displayName: Rating
+  note.published:
+    displayName: Published
+views:
+  - type: table
+    name: All episodes
+    order:
+      - file.name
+      - show
+      - guests
+      - episode
+      - rating
+      - published
+    sort:
+      - property: published
+        direction: DESC
+  - type: table
+    name: Show
+    filters:
+      and:
+        - list(show).contains(this)
+    order:
+      - file.name
+      - show
+      - episode
+      - rating
+      - published
+      - guests
+  - type: table
+    name: Guest
+    filters:
+      and:
+        - list(guests).contains(this)
+    order:
+      - file.name
+      - show
+      - guests
+      - episode
+      - rating
+      - published

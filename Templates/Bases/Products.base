@@ -1,0 +1,92 @@
+filters:
+  and:
+    - categories.contains(link("Products"))
+    - '!file.name.contains("Template")'
+    - or:
+        - file.inFolder("References")
+        - file.hasProperty("type")
+        - file.hasProperty("price")
+        - file.hasProperty("url")
+        - status == "Idea"
+        - file.hasProperty("acquired")
+        - file.hasProperty("topics")
+        - '!file.inFolder("References")'
+properties:
+  file.name:
+    displayName: Product
+  note.type:
+    displayName: Type
+  note.price:
+    displayName: Price
+  note.url:
+    displayName: URL
+  note.topics:
+    displayName: Topics
+  note.acquired:
+    displayName: Acquired
+views:
+  - type: table
+    name: Idea
+    filters:
+      and:
+        - status == "Idea"
+    order:
+      - file.name
+      - type
+      - price
+      - url
+      - topics
+    sort:
+      - property: file.name
+        direction: ASC
+    columnSize:
+      file.name: 209
+  - type: table
+    name: Want
+    filters:
+      and:
+        - status == "Want"
+    order:
+      - file.name
+      - type
+      - price
+      - url
+      - topics
+    sort:
+      - property: price
+        direction: ASC
+    columnSize:
+      file.name: 209
+  - type: table
+    name: Owned
+    filters:
+      and:
+        - status == "Owned"
+    order:
+      - file.name
+      - type
+      - price
+      - acquired
+      - url
+      - topics
+    sort:
+      - property: acquired
+        direction: DESC
+    columnSize:
+      file.name: 209
+  - type: kanban
+    name: Board
+    groupBy:
+      property: status
+      direction: ASC
+    groupOrder:
+      - Idea
+      - Want
+      - Owned
+    order:
+      - file.name
+      - price
+      - topics
+    sort:
+      - property: price
+        direction: ASC

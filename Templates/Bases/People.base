@@ -1,0 +1,55 @@
+filters:
+  and:
+    - '!file.name.contains("Template")'
+    - categories.contains(link("People"))
+    - or:
+        - file.inFolder("References")
+        - file.hasProperty("birthday")
+        - file.hasProperty("phone")
+        - file.hasProperty("org")
+        - created == today()
+        - '!file.inFolder("References")'
+formulas:
+  Age: (now() - birthday).years.floor()
+properties:
+  file.name:
+    displayName: Name
+  note.type:
+    displayName: Type
+  note.org:
+    displayName: Org
+  note.birthday:
+    displayName: Birthday
+views:
+  - type: table
+    name: All people
+    order:
+      - file.name
+      - type
+      - org
+      - birthday
+      - formula.Age
+    sort:
+      - property: file.name
+        direction: ASC
+      - property: formula.Age
+        direction: DESC
+      - property: birthday
+        direction: DESC
+    columnSize:
+      note.type: 160
+      formula.Age: 99
+  - type: table
+    name: Type
+    filters:
+      and:
+        - list(type).contains(this)
+    order:
+      - file.name
+      - type
+      - birthday
+    sort:
+      - property: file.name
+        direction: ASC
+    columnSize:
+      file.name: 283

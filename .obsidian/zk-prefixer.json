@@ -1,0 +1,5 @@
+{
+  "format": "YYYY-MM-DD HHmm",
+  "template": "Templates/Thought Template.md",
+  "folder": "Thoughts"
+}

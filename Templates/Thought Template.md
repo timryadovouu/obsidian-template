@@ -1,0 +1,5 @@
+---
+categories:
+  - "[[Thoughts]]"
+created: {{date}}
+---

@@ -1,0 +1,22 @@
+filters:
+  and:
+    - categories.contains(link("Thoughts"))
+    - '!file.name.contains("Template")'
+    - or:
+        - file.inFolder("Thoughts")
+        - created == today()
+        - '!file.inFolder("Thoughts")'
+properties:
+  file.name:
+    displayName: Thought
+views:
+  - type: table
+    name: View
+    order:
+      - file.name
+      - created
+    sort:
+      - property: created
+        direction: DESC
+      - property: file.name
+        direction: DESC

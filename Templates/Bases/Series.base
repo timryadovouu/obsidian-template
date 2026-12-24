@@ -1,0 +1,113 @@
+filters:
+  and:
+    - '!file.name.contains("Template")'
+    - note.categories.contains(link("Series"))
+    - or:
+        - file.inFolder("References")
+        - file.hasProperty("genre")
+        - file.hasProperty("year")
+        - file.hasProperty("cast")
+        - file.hasProperty("rating")
+        - created == today()
+        - file.hasProperty("last")
+        - file.hasProperty("times")
+        - '!file.inFolder("References")'
+properties:
+  file.name:
+    displayName: Name
+  note.last:
+    displayName: Last
+  note.times:
+    displayName: Times
+  note.rating:
+    displayName: Rating
+  note.year:
+    displayName: Year
+  note.director:
+    displayName: Director
+  note.genre:
+    displayName: Genre
+  note.cast:
+    displayName: Cast
+views:
+  - type: table
+    name: All
+    order:
+      - file.name
+      - year
+      - rating
+      - last
+      - times
+      - director
+      - genre
+    sort:
+      - property: rating
+        direction: DESC
+      - property: file.name
+        direction: ASC
+      - property: director
+        direction: ASC
+  - type: table
+    name: To-watch
+    filters:
+      and:
+        - last.isEmpty()
+        - rating.isEmpty()
+    order:
+      - file.name
+      - year
+      - cast
+      - genre
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Favorites
+    filters:
+      and:
+        - note.rating > 7
+    order:
+      - file.name
+      - year
+      - rating
+      - last
+      - times
+      - director
+      - genre
+  - type: table
+    name: Last seen
+    filters:
+      and:
+        - '!last.isEmpty()'
+    order:
+      - file.name
+      - year
+      - rating
+      - last
+      - times
+      - director
+      - genre
+    sort:
+      - property: last
+        direction: DESC
+    limit: 20
+  - type: table
+    name: Actor
+    filters:
+      and:
+        - list(cast).contains(this)
+    order:
+      - file.name
+      - year
+      - director
+      - genre
+  - type: table
+    name: Director
+    filters:
+      and:
+        - list(director).contains(this)
+    order:
+      - file.name
+      - year
+      - cast
+      - genre

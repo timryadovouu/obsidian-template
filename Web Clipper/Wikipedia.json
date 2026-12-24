@@ -1,0 +1,53 @@
+{
+	"schemaVersion": "0.1.0",
+	"name": "Wikipedia",
+	"behavior": "create",
+	"noteContentFormat": "{{selectorHtml:section[data-mw-section-id='0'] > p, .mw-parser-output > p:not(.mw-heading ~ p)|join:\"\"|replace:\"/<sup[^>]*reference[\\s\\S]*?<.sup>/g\":\"\"|replace:\"/<style[\\s\\S]*?<.style>/g\":\"\"|remove_attr:\"href\"|markdown|trim}}\n",
+	"properties": [
+		{
+			"name": "categories",
+			"value": "[[Clippings]]",
+			"type": "multitext"
+		},
+		{
+			"name": "tags",
+			"value": "clippings",
+			"type": "multitext"
+		},
+		{
+			"name": "author",
+			"value": "[[Wikipedia]]",
+			"type": "multitext"
+		},
+		{
+			"name": "url",
+			"value": "{{url}}",
+			"type": "text"
+		},
+		{
+			"name": "created",
+			"value": "{{date}}",
+			"type": "date"
+		},
+		{
+			"name": "published",
+			"value": "",
+			"type": "date"
+		},
+		{
+			"name": "last",
+			"value": "{{date}}",
+			"type": "date"
+		},
+		{
+			"name": "topics",
+			"value": "",
+			"type": "multitext"
+		}
+	],
+	"triggers": [
+		"/^https:\\/\\/[a-z-]+(\\.m)?\\.wikipedia\\.org\\/wiki\\/.+$/"
+	],
+	"noteNameFormat": "{{selector:#firstHeading|first}}",
+	"path": "Clippings"
+}

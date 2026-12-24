@@ -1,0 +1,73 @@
+{
+	"schemaVersion": "0.1.0",
+	"name": "Goodreads",
+	"behavior": "create",
+	"noteContentFormat": "{{selector:.BookPageMetadataSection__description .Formatted|first|truncate:500}}\n\n## Phrases\n",
+	"properties": [
+		{
+			"name": "categories",
+			"value": "[[Books]]",
+			"type": "multitext"
+		},
+		{
+			"name": "author",
+			"value": "{{schema:author[*].name|unique|wikilink|join}}",
+			"type": "multitext"
+		},
+		{
+			"name": "cover",
+			"value": "{{schema:image}}",
+			"type": "text"
+		},
+		{
+			"name": "genre",
+			"value": "{{selector:.BookPageMetadataSection__genres .BookPageMetadataSection__genreButton|slice:0,6|join|replace:(\"Science Fiction\":\"Sci-Fi\",\"Historical Fiction\":\"Historical\",\"/(^|,)(Fiction|Audiobook|Novels|Literature|Adult)(?=,|$)/g\":\"\",\"/^,/\":\"\")|split:\",\"|slice:0,3|wikilink|join}}",
+			"type": "multitext"
+		},
+		{
+			"name": "pages",
+			"value": "{{schema:numberOfPages}}",
+			"type": "number"
+		},
+		{
+			"name": "isbn13",
+			"value": "{{schema:isbn}}",
+			"type": "number"
+		},
+		{
+			"name": "year",
+			"value": "{{selector:p[data-testid='publicationInfo']|first|split:\" \"|last}}",
+			"type": "number"
+		},
+		{
+			"name": "rating",
+			"value": "",
+			"type": "number"
+		},
+		{
+			"name": "topics",
+			"value": "",
+			"type": "multitext"
+		},
+		{
+			"name": "created",
+			"value": "{{date}}",
+			"type": "date"
+		},
+		{
+			"name": "last",
+			"value": "",
+			"type": "date"
+		},
+		{
+			"name": "url",
+			"value": "{{url|split:\"?\"|first}}",
+			"type": "text"
+		}
+	],
+	"triggers": [
+		"/^https:\\/\\/www\\.goodreads\\.com\\/([a-z]{2}\\/)?book\\/show\\/.+$/"
+	],
+	"noteNameFormat": "{{selector:.BookPageTitleSection__title h1|first}}",
+	"path": "References"
+}

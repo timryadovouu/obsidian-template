@@ -1,0 +1,53 @@
+{
+	"schemaVersion": "0.1.0",
+	"name": "arXiv full text",
+	"behavior": "create",
+	"noteContentFormat": "{{content}}",
+	"properties": [
+		{
+			"name": "categories",
+			"value": "[[Clippings]]",
+			"type": "multitext"
+		},
+		{
+			"name": "tags",
+			"value": "clippings",
+			"type": "multitext"
+		},
+		{
+			"name": "author",
+			"value": "{{selector:.ltx_authors .ltx_personname|wikilink|join}}",
+			"type": "multitext"
+		},
+		{
+			"name": "url",
+			"value": "{{url}}",
+			"type": "text"
+		},
+		{
+			"name": "created",
+			"value": "{{date}}",
+			"type": "date"
+		},
+		{
+			"name": "published",
+			"value": "{{published}}",
+			"type": "date"
+		},
+		{
+			"name": "last",
+			"value": "",
+			"type": "date"
+		},
+		{
+			"name": "topics",
+			"value": "",
+			"type": "multitext"
+		}
+	],
+	"triggers": [
+		"https://arxiv.org/html/"
+	],
+	"noteNameFormat": "{{title}}",
+	"path": "Clippings"
+}

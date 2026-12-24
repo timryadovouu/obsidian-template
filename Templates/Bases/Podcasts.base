@@ -1,0 +1,20 @@
+filters:
+  and:
+    - note.categories.contains(link("Podcasts"))
+    - '!file.name.contains("Template")'
+    - or:
+        - file.inFolder("References")
+        - file.hasProperty("host")
+        - file.hasProperty("rating")
+        - '!file.inFolder("References")'
+properties:
+  file.name:
+    displayName: Podcast
+  note.host:
+    displayName: Host
+views:
+  - type: table
+    name: Table
+    order:
+      - file.name
+      - host

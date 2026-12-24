@@ -1,0 +1,78 @@
+{
+	"schemaVersion": "0.1.0",
+	"name": "IMDb",
+	"behavior": "create",
+	"noteContentFormat": "{{schema:description}}\n\n## Phrases\n",
+	"properties": [
+		{
+			"name": "categories",
+			"value": "{% if schema:@TVSeries:name or schema:@TVMiniSeries:name %}[[Series]]{% else %}[[Movies]]{% endif %}",
+			"type": "multitext"
+		},
+		{
+			"name": "cover",
+			"value": "{{schema:image}}",
+			"type": "text"
+		},
+		{
+			"name": "genre",
+			"value": "{{schema:genre|wikilink|join}}",
+			"type": "multitext"
+		},
+		{
+			"name": "director",
+			"value": "{{schema:director[*].name|wikilink|join}}",
+			"type": "multitext"
+		},
+		{
+			"name": "cast",
+			"value": "{{schema:actor[*].name|slice:0,5|wikilink|join}}",
+			"type": "multitext"
+		},
+		{
+			"name": "runtime",
+			"value": "{{selector:[data-testid='title-techspec_runtime'] .ipc-metadata-list-item__list-content-item--subText|first|replace:\"/[^0-9]/g\":\"\"}}",
+			"type": "number"
+		},
+		{
+			"name": "rating",
+			"value": "",
+			"type": "number"
+		},
+		{
+			"name": "year",
+			"value": "{{schema:datePublished|slice:0,4}}",
+			"type": "number"
+		},
+		{
+			"name": "created",
+			"value": "{{date}}",
+			"type": "date"
+		},
+		{
+			"name": "last",
+			"value": "",
+			"type": "date"
+		},
+		{
+			"name": "times",
+			"value": "",
+			"type": "number"
+		},
+		{
+			"name": "imdbId",
+			"value": "{{url|split:\"/title/\"|last|split:\"/\"|first|split:\"?\"|first}}",
+			"type": "text"
+		},
+		{
+			"name": "url",
+			"value": "{{url|split:\"?\"|first}}",
+			"type": "text"
+		}
+	],
+	"triggers": [
+		"/^https:\\/\\/(www|m)\\.imdb\\.com\\/([a-z]{2}(-[a-z]{2})?\\/)?title\\/tt\\d+\\/?([?#].*)?$/"
+	],
+	"noteNameFormat": "{{schema:name}}",
+	"path": "References"
+}

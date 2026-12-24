@@ -1,0 +1,26 @@
+filters:
+  and:
+    - categories.contains(link("Board games"))
+    - '!file.name.contains("Template")'
+    - or:
+        - file.inFolder("References")
+        - file.hasProperty("type")
+        - file.hasProperty("maker")
+        - file.hasProperty("year")
+        - file.hasProperty("rating")
+        - file.hasProperty("last")
+        - '!file.inFolder("References")'
+properties:
+  file.name:
+    displayName: Game
+  note.rating:
+    displayName: Rating
+  note.last:
+    displayName: Last
+views:
+  - type: table
+    name: Table
+    order:
+      - file.name
+      - rating
+      - last

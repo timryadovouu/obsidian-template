@@ -1,0 +1,141 @@
+filters:
+  and:
+    - last.isEmpty()
+    - rating.isEmpty()
+    - '!file.name.contains("Template")'
+properties:
+  file.name:
+    displayName: Name
+  note.categories:
+    displayName: Category
+  note.genre:
+    displayName: Genre
+  note.year:
+    displayName: Year
+views:
+  - type: table
+    name: All
+    filters:
+      and:
+        - or:
+            - categories.contains(link("Podcast episodes"))
+            - categories.contains(link("Clippings"))
+            - categories.contains(link("Books"))
+            - categories.contains(link("Board games"))
+            - categories.contains(link("Games"))
+            - categories.contains(link("Series"))
+            - categories.contains(link("Movies"))
+        - or:
+            - file.inFolder("References")
+            - file.hasProperty("cover")
+            - file.hasProperty("genre")
+            - file.hasProperty("director")
+            - file.hasProperty("cast")
+            - file.hasProperty("runtime")
+            - file.hasProperty("rating")
+            - file.hasProperty("year")
+            - file.hasProperty("last")
+            - file.hasProperty("times")
+            - file.hasProperty("imdbId")
+            - file.hasProperty("via")
+            - '!file.inFolder("References")'
+    order:
+      - file.name
+      - categories
+      - genre
+      - year
+    sort:
+      - property: file.ctime
+        direction: DESC
+    columnSize:
+      file.name: 283
+  - type: table
+    name: To read
+    filters:
+      and:
+        - or:
+            - categories.contains(link("Clippings"))
+            - categories.contains(link("Books"))
+        - or:
+            - file.inFolder("References")
+            - file.hasProperty("author")
+            - file.hasProperty("cover")
+            - file.hasProperty("genre")
+            - file.hasProperty("pages")
+            - file.hasProperty("isbn")
+            - file.hasProperty("isbn13")
+            - file.hasProperty("year")
+            - file.hasProperty("rating")
+            - file.hasProperty("topics")
+            - created == today()
+            - file.hasProperty("last")
+            - file.hasProperty("via")
+            - '!file.inFolder("References")'
+    order:
+      - file.name
+      - categories
+      - genre
+      - year
+    sort:
+      - property: file.ctime
+        direction: DESC
+    columnSize:
+      file.name: 283
+  - type: table
+    name: To watch
+    filters:
+      and:
+        - or:
+            - categories.contains(link("Series"))
+            - categories.contains(link("Movies"))
+        - or:
+            - file.inFolder("References")
+            - file.hasProperty("cover")
+            - file.hasProperty("genre")
+            - file.hasProperty("director")
+            - file.hasProperty("cast")
+            - file.hasProperty("runtime")
+            - file.hasProperty("rating")
+            - file.hasProperty("year")
+            - file.hasProperty("last")
+            - file.hasProperty("times")
+            - file.hasProperty("imdbId")
+            - file.hasProperty("via")
+            - '!file.inFolder("References")'
+    order:
+      - file.name
+      - categories
+      - genre
+      - year
+    sort:
+      - property: file.ctime
+        direction: DESC
+    columnSize:
+      file.name: 283
+  - type: table
+    name: To play
+    filters:
+      and:
+        - or:
+            - categories.contains(link("Board games"))
+            - categories.contains(link("Games"))
+        - or:
+            - file.inFolder("References")
+            - file.hasProperty("maker")
+            - file.hasProperty("genre")
+            - file.hasProperty("year")
+            - file.hasProperty("system")
+            - file.hasProperty("rating")
+            - created == today()
+            - file.hasProperty("last")
+            - '!file.inFolder("References")'
+    order:
+      - file.name
+      - categories
+      - genre
+      - year
+    sort:
+      - property: file.ctime
+        direction: DESC
+    columnSize:
+      file.name: 283

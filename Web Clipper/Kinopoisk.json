@@ -1,0 +1,78 @@
+{
+	"schemaVersion": "0.1.0",
+	"name": "Kinopoisk",
+	"behavior": "create",
+	"noteContentFormat": "{{schema:description}}\n\n## Phrases\n",
+	"properties": [
+		{
+			"name": "categories",
+			"value": "{% if url contains \"/series/\" %}[[Series]]{% else %}[[Movies]]{% endif %}",
+			"type": "multitext"
+		},
+		{
+			"name": "aliases",
+			"value": "{{schema:name}}",
+			"type": "multitext"
+		},
+		{
+			"name": "cover",
+			"value": "{{schema:image}}",
+			"type": "text"
+		},
+		{
+			"name": "genre",
+			"value": "{{schema:genre|join|replace:(\"аниме\":\"Anime\",\"биография\":\"Biography\",\"боевик\":\"Action\",\"вестерн\":\"Western\",\"военный\":\"War\",\"детектив\":\"Mystery\",\"детский\":\"Kids\",\"документальный\":\"Documentary\",\"мелодрама\":\"Romance\",\"драма\":\"Drama\",\"история\":\"History\",\"комедия\":\"Comedy\",\"короткометражка\":\"Short\",\"криминал\":\"Crime\",\"мультфильм\":\"Animation\",\"мюзикл\":\"Musical\",\"музыка\":\"Music\",\"приключения\":\"Adventure\",\"семейный\":\"Family\",\"спорт\":\"Sport\",\"триллер\":\"Thriller\",\"ужасы\":\"Horror\",\"фантастика\":\"Sci-Fi\",\"фильм-нуар\":\"Film-Noir\",\"фэнтези\":\"Fantasy\")|split:\",\"|wikilink|join}}",
+			"type": "multitext"
+		},
+		{
+			"name": "director",
+			"value": "{{schema:director[*].name|wikilink|join}}",
+			"type": "multitext"
+		},
+		{
+			"name": "cast",
+			"value": "{{schema:actor[*].name|slice:0,5|wikilink|join}}",
+			"type": "multitext"
+		},
+		{
+			"name": "runtime",
+			"value": "{{schema:timeRequired}}",
+			"type": "number"
+		},
+		{
+			"name": "rating",
+			"value": "",
+			"type": "number"
+		},
+		{
+			"name": "year",
+			"value": "{{schema:datePublished|slice:0,4}}",
+			"type": "number"
+		},
+		{
+			"name": "created",
+			"value": "{{date}}",
+			"type": "date"
+		},
+		{
+			"name": "last",
+			"value": "",
+			"type": "date"
+		},
+		{
+			"name": "times",
+			"value": "",
+			"type": "number"
+		},
+		{
+			"name": "url",
+			"value": "{{url|split:\"?\"|first}}",
+			"type": "text"
+		}
+	],
+	"triggers": [
+		"/^https:\\/\\/(www\\.|hd\\.)?kinopoisk\\.ru\\/(film|series)\\/\\d+\\/?([?#].*)?$/"
+	],
+	"noteNameFormat": "{% if schema:alternateName %}{{schema:alternateName}}{% else %}{{schema:name}}{% endif %}",
+	"path": "References"
+}

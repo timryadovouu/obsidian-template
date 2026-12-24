@@ -1,0 +1,116 @@
+filters:
+  and:
+    - categories.contains(link("Tasks"))
+    - '!file.name.contains("Template")'
+    - or:
+        - file.inFolder("Tasks")
+        - created == today()
+        - file.hasProperty("due")
+        - file.hasProperty("project")
+        - status == "To Do"
+        - priority == "Medium"
+        - '!file.inFolder("Tasks")'
+formulas:
+  Day: if(due < today(), "Overdue", if(due == today(), "Today", due.format("dddd")))
+properties:
+  file.name:
+    displayName: Task
+  note.due:
+    displayName: Due
+  note.priority:
+    displayName: Priority
+  note.status:
+    displayName: Status
+  note.project:
+    displayName: Project
+  note.created:
+    displayName: Created
+views:
+  - type: table
+    name: This week
+    filters:
+      and:
+        - status != "Done"
+        - due <= today() + "7d"
+    order:
+      - file.name
+      - formula.Day
+      - due
+      - status
+      - priority
+      - project
+    sort:
+      - property: due
+        direction: ASC
+    columnSize:
+      file.name: 351
+      formula.Day: 121
+  - type: table
+    name: Active
+    filters:
+      and:
+        - status != "Done"
+    order:
+      - file.name
+      - created
+      - due
+      - priority
+      - status
+      - project
+    sort:
+      - property: due
+        direction: ASC
+      - property: created
+        direction: ASC
+    columnSize:
+      file.name: 283
+  - type: table
+    name: Completed
+    filters:
+      and:
+        - status == "Done"
+    order:
+      - file.name
+      - due
+      - project
+      - created
+    sort:
+      - property: due
+        direction: DESC
+      - property: created
+        direction: DESC
+    columnSize:
+      file.name: 283
+  - type: table
+    name: Project
+    filters:
+      and:
+        - list(project).contains(this)
+    order:
+      - file.name
+      - due
+      - priority
+      - status
+    sort:
+      - property: due
+        direction: ASC
+      - property: created
+        direction: ASC
+    columnSize:
+      file.name: 283
+  - type: kanban
+    name: Board
+    filters:
+      and:
+        - status != "Done"
+    groupBy:
+      property: priority
+      direction: ASC
+    groupOrder:
+      - Low
+      - Medium
+      - High
+    order:
+      - file.name
+      - due
+      - project

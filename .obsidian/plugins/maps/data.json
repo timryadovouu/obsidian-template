@@ -1,0 +1,28 @@
+{
+  "tileSets": [
+    {
+      "id": "1797988648161",
+      "name": "Liberty",
+      "lightTiles": "https://tiles.openfreemap.org/styles/liberty",
+      "darkTiles": ""
+    },
+    {
+      "id": "1797988648162",
+      "name": "Bright",
+      "lightTiles": "https://tiles.openfreemap.org/styles/bright",
+      "darkTiles": ""
+    },
+    {
+      "id": "1797988648163",
+      "name": "Positron",
+      "lightTiles": "https://tiles.openfreemap.org/styles/positron",
+      "darkTiles": ""
+    },
+    {
+      "id": "1797988648164",
+      "name": "Dark",
+      "lightTiles": "https://tiles.openfreemap.org/styles/dark",
+      "darkTiles": ""
+    }
+  ]
+}

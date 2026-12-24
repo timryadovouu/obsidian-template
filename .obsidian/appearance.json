@@ -1,0 +1,11 @@
+{
+  "theme": "obsidian",
+  "accentColor": "#f9834d",
+  "showRibbon": true,
+  "interfaceFontFamily": "",
+  "textFontFamily": "",
+  "translucency": false,
+  "showViewHeader": true,
+  "nativeMenus": false,
+  "cssTheme": "Minimal"
+}

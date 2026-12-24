@@ -1,0 +1,44 @@
+filters:
+  and:
+    - categories.contains(link("Courses"))
+    - '!file.name.contains("Template")'
+    - or:
+        - file.inFolder("Study")
+        - file.hasProperty("type")
+        - file.hasProperty("org")
+        - status == "In Progress"
+        - file.hasProperty("start")
+        - file.hasProperty("end")
+        - file.hasProperty("topics")
+        - created == today()
+        - '!file.inFolder("Study")'
+properties:
+  file.name:
+    displayName: Course
+  note.type:
+    displayName: Type
+  note.org:
+    displayName: Org
+  note.status:
+    displayName: Status
+  note.start:
+    displayName: Start
+  note.end:
+    displayName: End
+views:
+  - type: table
+    name: Courses
+    order:
+      - file.name
+      - type
+      - org
+      - status
+      - start
+      - end
+    sort:
+      - property: status
+        direction: DESC
+      - property: start
+        direction: DESC
+    columnSize:
+      file.name: 209

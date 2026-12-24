@@ -1,0 +1,59 @@
+{
+	"schemaVersion": "0.1.0",
+	"name": "Strava",
+	"behavior": "create",
+	"noteContentFormat": "",
+	"properties": [
+		{
+			"name": "categories",
+			"value": "[[Places]]",
+			"type": "multitext"
+		},
+		{
+			"name": "type",
+			"value": "[[{% if meta:property:og:title contains \"Run\" %}Running{% else %}Cycling{% endif %} routes]]",
+			"type": "multitext"
+		},
+		{
+			"name": "loc",
+			"value": "",
+			"type": "multitext"
+		},
+		{
+			"name": "coordinates",
+			"value": "",
+			"type": "multitext"
+		},
+		{
+			"name": "topics",
+			"value": "[[{% if meta:property:og:title contains \"Run\" %}Running{% else %}Cycling{% endif %}]]",
+			"type": "multitext"
+		},
+		{
+			"name": "rating",
+			"value": "",
+			"type": "number"
+		},
+		{
+			"name": "created",
+			"value": "{{date}}",
+			"type": "date"
+		},
+		{
+			"name": "last",
+			"value": "",
+			"type": "date"
+		},
+		{
+			"name": "url",
+			"value": "{{url|split:\"?\"|first}}",
+			"type": "text"
+		}
+	],
+	"triggers": [
+		"https://www.strava.com/routes/",
+		"https://www.strava.com/segments/"
+	],
+	"noteNameFormat": "{% if meta:property:og:title %}{{meta:property:og:title|replace:\"/ . Strava.*$/\":\"\"}}{% else %}{{title|replace:\"/ . Strava.*$/\":\"\"}}{% endif %}",
+	"path": "References"
+}

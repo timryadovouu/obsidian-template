@@ -1,0 +1,6 @@
+---
+tags:
+  - categories
+---
+
+![[Queue.base]]

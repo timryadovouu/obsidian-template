@@ -1,0 +1,45 @@
+filters:
+  and:
+    - note.categories.contains(link("Albums"))
+    - '!file.name.contains("Template")'
+    - or:
+        - file.inFolder("References")
+        - file.hasProperty("genre")
+        - file.hasProperty("artist")
+        - file.hasProperty("year")
+        - created == today()
+        - file.hasProperty("rating")
+        - '!file.inFolder("References")'
+properties:
+  file.name:
+    displayName: Album
+  note.year:
+    displayName: Year
+  note.artist:
+    displayName: Artist
+  note.created:
+    displayName: Added
+  note.rating:
+    displayName: Rating
+  note.genre:
+    displayName: Genre
+views:
+  - type: table
+    name: Albums
+    order:
+      - file.name
+      - artist
+      - rating
+      - year
+      - genre
+  - type: table
+    name: Artist
+    filters:
+      and:
+        - list(artist).contains(this)
+    order:
+      - file.name
+      - artist
+      - rating
+      - year
+      - genre

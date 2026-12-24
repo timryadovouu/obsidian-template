@@ -1,0 +1,41 @@
+filters:
+  and:
+    - note.categories.contains(link("Recipes"))
+    - '!file.name.contains("Template")'
+    - or:
+        - file.inFolder("References")
+        - file.hasProperty("cuisine")
+        - file.hasProperty("type")
+        - file.hasProperty("ingredients")
+        - file.hasProperty("author")
+        - file.hasProperty("url")
+        - file.hasProperty("rating")
+        - created == today()
+        - file.hasProperty("last")
+        - '!file.inFolder("References")'
+properties:
+  file.name:
+    displayName: Name
+  note.author:
+    displayName: Author
+  note.type:
+    displayName: Type
+  note.ingredients:
+    displayName: Ingredients
+  note.cuisine:
+    displayName: Cuisine
+  note.rating:
+    displayName: Rating
+views:
+  - type: table
+    name: Recipes
+    order:
+      - file.name
+      - type
+      - cuisine
+      - author
+      - ingredients
+      - rating
+    columnSize:
+      note.type: 201
+      note.cuisine: 174

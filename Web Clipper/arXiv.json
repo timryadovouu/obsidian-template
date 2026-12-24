@@ -1,0 +1,53 @@
+{
+	"schemaVersion": "0.1.0",
+	"name": "arXiv",
+	"behavior": "create",
+	"noteContentFormat": "{{selector:blockquote.abstract|first|replace:\"Abstract\\:\":\"\"|trim}}\n",
+	"properties": [
+		{
+			"name": "categories",
+			"value": "[[Clippings]]",
+			"type": "multitext"
+		},
+		{
+			"name": "tags",
+			"value": "clippings",
+			"type": "multitext"
+		},
+		{
+			"name": "author",
+			"value": "{{selector:.authors a|wikilink|join}}",
+			"type": "multitext"
+		},
+		{
+			"name": "url",
+			"value": "{{url}}",
+			"type": "text"
+		},
+		{
+			"name": "created",
+			"value": "{{date}}",
+			"type": "date"
+		},
+		{
+			"name": "published",
+			"value": "{{meta:name:citation_date|replace:\"/\":\"-\"}}",
+			"type": "date"
+		},
+		{
+			"name": "last",
+			"value": "",
+			"type": "date"
+		},
+		{
+			"name": "topics",
+			"value": "",
+			"type": "multitext"
+		}
+	],
+	"triggers": [
+		"https://arxiv.org/abs/"
+	],
+	"noteNameFormat": "{{meta:name:citation_title}}",
+	"path": "Clippings"
+}

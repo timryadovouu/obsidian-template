@@ -1,0 +1,49 @@
+filters:
+  and:
+    - note.categories.contains(link("Games"))
+    - '!file.name.contains("Template")'
+    - or:
+        - file.inFolder("References")
+        - file.hasProperty("maker")
+        - file.hasProperty("genre")
+        - file.hasProperty("year")
+        - file.hasProperty("system")
+        - file.hasProperty("rating")
+        - created == today()
+        - file.hasProperty("last")
+        - '!file.inFolder("References")'
+properties:
+  file.name:
+    displayName: Games
+  note.year:
+    displayName: Year
+  note.maker:
+    displayName: Maker
+  note.rating:
+    displayName: Rating
+  note.genre:
+    displayName: Genre
+  note.last:
+    displayName: Last played
+views:
+  - type: table
+    name: Games
+    order:
+      - file.name
+      - maker
+      - genre
+      - year
+      - rating
+      - last
+  - type: table
+    name: Studio
+    filters:
+      and:
+        - list(maker).contains(this)
+    order:
+      - file.name
+      - maker
+      - genre
+      - year
+      - rating
+      - last

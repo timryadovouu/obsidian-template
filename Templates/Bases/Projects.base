@@ -1,0 +1,53 @@
+filters:
+  and:
+    - categories.contains(link("Projects"))
+    - '!file.name.contains("Template")'
+    - or:
+        - status == "In Progress"
+        - file.hasProperty("due")
+        - file.hasProperty("topics")
+        - created == today()
+        - created != today()
+properties:
+  file.name:
+    displayName: Name
+  note.status:
+    displayName: Status
+  note.due:
+    displayName: Due
+  note.topics:
+    displayName: Topics
+  note.created:
+    displayName: Created
+views:
+  - type: table
+    name: Projects
+    order:
+      - file.name
+      - status
+      - due
+      - topics
+      - created
+    sort:
+      - property: status
+        direction: DESC
+      - property: due
+        direction: ASC
+    columnSize:
+      file.name: 209
+  - type: kanban
+    name: Board
+    groupBy:
+      property: status
+      direction: ASC
+    groupOrder:
+      - To Do
+      - In Progress
+      - Done
+    order:
+      - file.name
+      - due
+      - topics
+    sort:
+      - property: due
+        direction: ASC

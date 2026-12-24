@@ -1,0 +1,58 @@
+{
+	"schemaVersion": "0.1.0",
+	"name": "Komoot",
+	"behavior": "create",
+	"noteContentFormat": "{% if schema:@Trip:name %}- Distance: {{schema:@Trip:additionalProperty[1].value}}\n- Duration: {{schema:@Trip:additionalProperty[2].value|duration:\"H:mm\"}}\n- Difficulty: {{schema:@Trip:additionalProperty[3].value}}\n{% endif %}",
+	"properties": [
+		{
+			"name": "categories",
+			"value": "[[Places]]",
+			"type": "multitext"
+		},
+		{
+			"name": "type",
+			"value": "{% if schema:@Trip:name %}[[{% if schema:@Trip:additionalProperty[0].value contains \"ycling\" or schema:@Trip:additionalProperty[0].value contains \"Bik\" or schema:@Trip:additionalProperty[0].value contains \"biking\" or schema:@Trip:additionalProperty[0].value contains \"Gravel\" %}Cycling{% else %}{{schema:@Trip:additionalProperty[0].value}}{% endif %} routes]]{% endif %}",
+			"type": "multitext"
+		},
+		{
+			"name": "loc",
+			"value": "{% if schema:@BreadcrumbList:itemListElement[5].name %}{{schema:@BreadcrumbList:itemListElement[4].name|wikilink}}{% elseif schema:@BreadcrumbList:itemListElement[4].name %}{{schema:@BreadcrumbList:itemListElement[3].name|wikilink}}{% endif %}",
+			"type": "multitext"
+		},
+		{
+			"name": "coordinates",
+			"value": "{{schema:@Trip:itinerary.itemListElement[0].item.geo.latitude}}, {{schema:@Trip:itinerary.itemListElement[0].item.geo.longitude}}",
+			"type": "multitext"
+		},
+		{
+			"name": "topics",
+			"value": "{% if schema:@Trip:name %}[[{% if schema:@Trip:additionalProperty[0].value contains \"ycling\" or schema:@Trip:additionalProperty[0].value contains \"Bik\" or schema:@Trip:additionalProperty[0].value contains \"biking\" or schema:@Trip:additionalProperty[0].value contains \"Gravel\" %}Cycling{% else %}{{schema:@Trip:additionalProperty[0].value}}{% endif %}]]{% endif %}",
+			"type": "multitext"
+		},
+		{
+			"name": "rating",
+			"value": "",
+			"type": "number"
+		},
+		{
+			"name": "created",
+			"value": "{{date}}",
+			"type": "date"
+		},
+		{
+			"name": "last",
+			"value": "",
+			"type": "date"
+		},
+		{
+			"name": "url",
+			"value": "{{url|split:\"?\"|first}}",
+			"type": "text"
+		}
+	],
+	"triggers": [
+		"/^https:\\/\\/www\\.komoot\\.(com|de)\\/([a-z]{2}-[a-z]{2}\\/)?(smarttour|tour)\\/.+$/"
+	],
+	"noteNameFormat": "{% if schema:@Trip:name %}{{schema:@Trip:name}}{% else %}{{title|replace:\"/ . Komoot.*$/i\":\"\"}}{% endif %}",
+	"path": "References"
+}

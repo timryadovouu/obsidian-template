@@ -1,0 +1,149 @@
+filters:
+  and:
+    - categories.contains(link("Movies"))
+    - '!file.name.contains("Template")'
+    - or:
+        - file.inFolder("References")
+        - file.hasProperty("cover")
+        - file.hasProperty("genre")
+        - file.hasProperty("director")
+        - file.hasProperty("cast")
+        - file.hasProperty("runtime")
+        - file.hasProperty("rating")
+        - file.hasProperty("year")
+        - file.hasProperty("last")
+        - file.hasProperty("times")
+        - file.hasProperty("imdbId")
+        - file.hasProperty("via")
+        - '!file.inFolder("References")'
+properties:
+  file.name:
+    displayName: Name
+  note.last:
+    displayName: Last
+  note.times:
+    displayName: Times
+  note.rating:
+    displayName: Rating
+  note.year:
+    displayName: Year
+  note.director:
+    displayName: Director
+  note.genre:
+    displayName: Genre
+  note.cast:
+    displayName: Cast
+  note.runtime:
+    displayName: Runtime
+views:
+  - type: table
+    name: All
+    order:
+      - file.name
+      - year
+      - director
+      - rating
+      - last
+      - times
+      - genre
+    sort:
+      - property: director
+        direction: ASC
+    columnSize:
+      file.name: 193
+      note.director: 205
+      note.genre: 261
+  - type: table
+    name: To-watch
+    filters:
+      and:
+        - last.isEmpty()
+        - rating.isEmpty()
+    order:
+      - file.name
+      - year
+      - runtime
+      - director
+      - genre
+    sort:
+      - property: file.name
+        direction: ASC
+      - property: director
+        direction: ASC
+    columnSize:
+      file.name: 283
+      note.year: 68
+      note.director: 238
+  - type: table
+    name: Favorites
+    filters:
+      and:
+        - note.rating > 7
+    order:
+      - file.name
+      - director
+      - year
+      - genre
+      - rating
+      - last
+      - times
+    sort:
+      - property: file.name
+        direction: ASC
+    columnSize:
+      file.name: 283
+      note.director: 221
+      note.year: 68
+  - type: table
+    name: Last seen
+    filters:
+      and:
+        - "!last.isEmpty()"
+    order:
+      - file.name
+      - year
+      - rating
+      - last
+      - times
+      - director
+      - genre
+    sort:
+      - property: last
+        direction: DESC
+      - property: file.name
+        direction: ASC
+    limit: 20
+  - type: table
+    name: Actor
+    filters:
+      and:
+        - list(cast).contains(this)
+    order:
+      - file.name
+      - year
+      - director
+      - genre
+  - type: table
+    name: Director
+    filters:
+      and:
+        - list(director).contains(this)
+    order:
+      - file.name
+      - year
+      - rating
+      - last
+      - cast
+      - genre
+    sort:
+      - property: last
+        direction: DESC
+      - property: rating
+        direction: ASC
+      - property: year
+        direction: DESC
+    columnSize:
+      file.name: 186
+      note.year: 79
+      note.rating: 96
+      note.genre: 243

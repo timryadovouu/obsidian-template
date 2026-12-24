@@ -1,0 +1,8 @@
+# Obsidian: состояние окон и сохранённые раскладки
+.obsidian/workspace*.json
+
+# Корзина Obsidian: удалённые заметки
+.trash/
+
+# macOS
+.DS_Store

@@ -8,7 +8,14 @@ My [Obsidian](https://obsidian.md/) vault for notes, tasks, projects, courses, b
 2. In Obsidian, choose **Open folder as vault** and pick the folder.
 3. Trust the author when asked, otherwise the plugins stay off.
 
-There are a few sample files inside. Delete them when you're done looking. Needs Obsidian 1.14 or newer. The Maps plugin and Minimal theme are already included.
+There are a few sample files inside. When you're done looking, delete them by hand or run:
+
+```bash
+chmod +x ./remove-demo.sh
+./remove-demo.sh
+```
+
+Needs Obsidian 1.14 or newer. The Maps plugin and Minimal theme are already included.
 
 Inspired by [kepano](https://stephango.com/).
 
